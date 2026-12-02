@@ -9,3 +9,4 @@ repository = "https://github.com/Pijook/KikoConf"
 readme = "README.md"
 
 [dependencies]
+dirs = "7.0.0"
