@@ -6,6 +6,6 @@ license = "MIT"
 description = "Simple package for managing configuration file"
 homepage = "https://github.com/Pijook/KikoConf"
 repository = "https://github.com/Pijook/KikoConf"
-readme = ""
+readme = "README.md"
 
 [dependencies]
