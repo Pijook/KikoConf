@@ -32,8 +32,6 @@ impl ConfigLoader {
         let config_path = determine_configuration_path(Some(self.file_name.clone()), Some(self.file_type.clone()), Some(self.folder.clone()));
         let loaded_config_to_str = fs::read_to_string(&config_path).unwrap();
 
-        println!("Loaded {}", loaded_config_to_str);
-
         let mut config: HashMap<String, String> = HashMap::new();
         let config_split_to_lines = loaded_config_to_str.split("\n");
         let mut vec: Vec<String> = vec![];
@@ -46,7 +44,7 @@ impl ConfigLoader {
         }
 
         let mut counter = 0;
-        while counter < vec.len() {
+        while counter < (vec.len() - 1) {
             let key = <String as Clone>::clone(&vec[counter]);
             let value = <String as Clone>::clone(&vec[counter + 1]);
             config.insert(key, value);
@@ -93,6 +91,10 @@ impl ConfigLoader {
                 writeln!(file.as_mut().unwrap(), "{}", entry).expect(&*("The path".to_owned() + config_path.as_path().to_str().unwrap() + " is unreachable!"));
             }
         }
+    }
+
+    pub fn get_configuration_path(&self) -> PathBuf {
+        determine_configuration_path(Some(self.file_name.clone()), Some(self.file_type), Some(self.folder.clone()))
     }
 }
 
@@ -148,7 +150,5 @@ fn determine_configuration_path(file_name: Option<String>, file_type: Option<Fil
         .unwrap()
         .join(if folder_name.is_some() { folder_name.unwrap() } else { "".to_string() })
         .join(determined_name.as_str().to_owned() + determined_type.as_str());
-
-    println!("Determined configuration path: {:?}", config_path);
     config_path
 }
