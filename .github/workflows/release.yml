@@ -28,7 +28,7 @@ jobs:
         env:
           TAG: ${{ steps.octokit.outputs.tag }}
       - name: Syncing cargo.lock
-        run: cargo update
+        run: cargo update --workspace
       - name: Cleaning version
         id: version
         run: echo "tag=${TAG:1}" >> "$GITHUB_OUTPUT"
@@ -42,3 +42,9 @@ jobs:
           branch: 'master'
           message: 'chore: Updating version to ${{ steps.version.outputs.tag }}'
           github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Cargo login
+        run: cargo login ${{ secrets.CARGO_TOKEN }}
+      - name: Cargo publish
+        run: cargo publish
+      - name: Happy message
+        run: echo "KikoConf version ${{ steps.version.outputs.tag }} was successfully published!"
