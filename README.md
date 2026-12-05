@@ -4,6 +4,12 @@
 ## Usage
 
 ---
+
+Download and add crate
+```
+cargo add KikoConf
+```
+
 First we need to create our config manager
 ```rust
 let config_manager = ConfigLoader::builder()
