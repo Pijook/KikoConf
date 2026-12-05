@@ -33,4 +33,6 @@ jobs:
       - name: Commit & Push changes
         uses: actions-js/push@master
         with:
+          branch: 'master'
+          message: 'chore: Updating version to ${{ steps.version.outputs.tag }}'
           github_token: ${{ secrets.GITHUB_TOKEN }}
