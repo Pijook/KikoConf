@@ -27,8 +27,6 @@ jobs:
       - run: echo "KikoConf is at version ${TAG:1} "
         env:
           TAG: ${{ steps.octokit.outputs.tag }}
-      - name: Syncing cargo.lock
-        run: cargo update --workspace
       - name: Cleaning version
         id: version
         run: echo "tag=${TAG:1}" >> "$GITHUB_OUTPUT"
@@ -36,6 +34,8 @@ jobs:
           TAG: ${{ steps.octokit.outputs.tag }}
       - name: Set version
         run: cargo set-version ${{ steps.version.outputs.tag }}
+      - name: Syncing cargo.lock
+        run: cargo update --workspace
       - name: Commit & Push changes
         uses: actions-js/push@master
         with:
