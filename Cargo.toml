@@ -1,6 +1,6 @@
 [package]
 name = "KikoConf"
-version = "0.0.3"
+version = "0.0.10"
 edition = "2024"
 license = "MIT"
 description = "Simple package for managing configuration file"
