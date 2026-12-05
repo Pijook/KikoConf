@@ -12,6 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     name: Cargo bump version
     steps:
+      - name: Build
+        run: cargo build --verbose
+      - name: Run tests
+        run: cargo test --verbose
       - uses: actions/checkout@v4
       - name: Install cargo
         run: cargo install cargo-set-version
@@ -20,9 +24,11 @@ jobs:
           repository: Pijook/KikoConf  # The repository to scan.
           releases-only: false  # We know that all relevant tags have a GitHub release for them.
         id: octokit
-      - run: echo "Octokit is at version ${TAG:1} "
+      - run: echo "KikoConf is at version ${TAG:1} "
         env:
           TAG: ${{ steps.octokit.outputs.tag }}
+      - name: Syncing cargo.lock
+        run: cargo update
       - name: Cleaning version
         id: version
         run: echo "tag=${TAG:1}" >> "$GITHUB_OUTPUT"
