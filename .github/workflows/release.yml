@@ -20,6 +20,7 @@ jobs:
           repository: Pijook/KikoConf  # The repository to scan.
           releases-only: false  # We know that all relevant tags have a GitHub release for them.
         id: octokitx
+      - run: echo "Octokit is at version ${{ steps.octokit.outputs.tag }}"
       - name: Set version
         run: cargo set-version ${{ steps.octokit.outputs.tag }}
       - name: Commit & Push changes
